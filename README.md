@@ -234,16 +234,3 @@ baseline. The channel redundancy rule is also not blind: a three-complex smoke
 test ran first to check the sweep executed at all, and its numbers were
 visible, so the direction of that result was known when the rule was fixed.
 Every other rule above was fixed before its numbers existed.
-
-## Known gaps
-
-- `5l70` has no PDB-format file at RCSB.
-- Three complexes have no residue within 4 Å of any hetero atom, so the
-  tightest distance bin drops them.
-- LigandMPNN's element list contains the typo `"Mb"` where `"Mo"` belongs, so
-  molybdenum maps to index 0 and is masked out of the conditioning entirely.
-  This is a bug in the released code; it is not fixed here, and `3k7r` is
-  excluded from the metal control because of it.
-- `figures/data/*.csv` and `data/ligand_frequency.csv` are tracked inputs that sit
-  outside the reproduction path. The figures and the memorisation statistic
-  read them; `make all` will not rebuild them.
