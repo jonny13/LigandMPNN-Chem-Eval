@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Fetched, not authored: structures from RCSB and the decoy coordinate cache.
+data/structures/
+data/ligands.npz
+
+# Scored tables, ~260 MB. Regenerate with `make sweeps`; the figures read the
+# small CSVs in figures/data/ instead.
+*.parquet
+outputs/
+
+# PDFs are the figures of record; the PNGs are previews of the same cells.
+figures/*.png
